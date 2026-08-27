@@ -34,5 +34,6 @@
 	<classpathentry kind="lib" path="lib/poi-5.2.3.jar"/>
 	<classpathentry kind="lib" path="lib/poi-ooxml-5.2.3.jar"/>
 	<classpathentry kind="lib" path="lib/poi-ooxml-lite-5.4.1.jar"/>
+	<classpathentry kind="lib" path="lib/commons-compress-1.28.0.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

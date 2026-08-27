@@ -24,7 +24,7 @@ public class MontaTabelaXlsx {
         // 1. Monta os nomes do cabeçalho
         montarVetorNomes(nvar, varIni, nomeVars);
 
-        // 2. Gera os binários retornando o vetor corretamente
+        // 2. Gera os binários retornando o vetor 
         String[] binarios = montarVetorBinario(nvar);
         String[][] bin = gerarMatrizBinaria(nvar, binarios);
 
@@ -32,15 +32,15 @@ public class MontaTabelaXlsx {
         gravaXlsx(binarios, nvar, bin, xlsx, nomeVars);
     }
 
-    // MONTAR NOMES DAS VARIÁVEIS (HEX, A, B, C..., SAIDA)
-    // ==================================================
+    // MONTAR NOMES DAS VARIÁVEIS (A, B, C...)
+    // =======================================
     public static void montarVetorNomes(int nvar, int varIni, String[] nomeVars) {
         nomeVars[0] = "HEX"; // Altera "#" para "HEX"
         for (int i = 1; i <= nvar; i++) {
             char chr = (char) (varIni + i);
             nomeVars[i] = String.valueOf(chr); // A, B, C...
         }
-        nomeVars[nvar + 1] = "SAIDA";
+        nomeVars[nvar + 1] = "SAÍDA";
     }
 
     // GERAR MATRIZ BINÁRIA
@@ -98,7 +98,7 @@ public class MontaTabelaXlsx {
         for (int i = 0; i < binarios.length; i++) {
             Row row = sheet.createRow(i + 1);
 
-            // Coluna 0: Valor Hexadecimal (ex: 0x00, 0x01, 0x0A...)
+            // Coluna 0: Valor Hexadecimal
             Cell cellHex = row.createCell(0);
             cellHex.setCellValue(String.format("0x%02X", i));
             cellHex.setCellStyle(styleCenter);
@@ -110,13 +110,13 @@ public class MontaTabelaXlsx {
                 cellBin.setCellStyle(styleCenter);
             }
 
-            // Última Coluna: SAIDA (célula criada em branco)
+            // Última Coluna: SAÍDA 
             Cell cellSaida = row.createCell(nvar + 1);
             cellSaida.setCellValue("");
             cellSaida.setCellStyle(styleCenter);
         }
 
-        // Ajusta a largura de todas as colunas automaticamente
+        // Ajusta a largura de todas as colunas 
         for (int i = 0; i < nomeVars.length; i++) {
             sheet.autoSizeColumn(i);
         }

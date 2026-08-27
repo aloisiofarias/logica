@@ -2,6 +2,7 @@ package logica;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
@@ -11,6 +12,7 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.ParseException;
@@ -175,8 +177,8 @@ public class InterfaceUsuario  extends JPanel implements ActionListener, WindowL
 		        		
 		private static void createAndShowGUI() throws IOException {	
 			
-			InputStream is = InterfaceUsuario.class.getResourceAsStream("binary.png");			
-		    ImageIcon icon = new ImageIcon(ImageIO.read(is));
+			InputStream is = InterfaceUsuario.class.getResourceAsStream("/resources/binary.png");			
+		    ImageIcon icon = new ImageIcon(ImageIO.read(is));		    
 		    frame.setIconImage(icon.getImage());
 			
 		        frame.setLayout(new MigLayout("insets 10 5 0 0", "", ""));
@@ -234,21 +236,33 @@ public class InterfaceUsuario  extends JPanel implements ActionListener, WindowL
 			System.exit(0);
 		}
 							 			 
-		if(source == abrirDestinoBtn){  
-			//FileNameExtensionFilter fc = new FileNameExtensionFilter("Arquivos Excel (*.xlsx)", "xlsx");
-			
-			 //fc.addChoosableFileFilter(filterXlsx);
-			 fc  = new JFileChooser(pathArqOut);
-			//fc.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
-			fc.setFileSelectionMode(JFileChooser.FILES_ONLY);
-			
-			int option = fc.showOpenDialog(null); 															
-			if (option == JFileChooser.APPROVE_OPTION) {					
-				pathArqOutTxt.setText(fc.getSelectedFile().toString() + barra);
+		if (source == abrirDestinoBtn) {  
+		    fc = new JFileChooser(pathArqOut);
+		    fc.setFileSelectionMode(JFileChooser.FILES_ONLY);
+		    
+		    // Adiciona o suporte para abrir o arquivo com 2 cliques dentro da janela
+		    fc.addActionListener(e -> {
+		        if (e.getActionCommand().equals(JFileChooser.APPROVE_SELECTION)) {
+		            File arquivoSelecionado = fc.getSelectedFile();
+		            if (arquivoSelecionado != null && arquivoSelecionado.exists()) {
+		                try {
+		                    // Abre o arquivo no programa padrão do Windows (ex: Excel)
+		                    if (Desktop.isDesktopSupported()) {
+		                        Desktop.getDesktop().open(arquivoSelecionado);
+		                    }
+		                } catch (IOException ex) {
+		                    ex.printStackTrace();
+		                }
+		            }
+		        }
+		    });
+
+		    int option = fc.showOpenDialog(null);                                                             
+		    if (option == JFileChooser.APPROVE_OPTION) {                    
+		        pathArqOutTxt.setText(fc.getSelectedFile().toString() + barra);
 		        pathArqOut = pathArqOutTxt.getText();
-		    }		 
+		    }        
 		}
-				
 		
 			 			 
 		if(source == montaQuadBtn){
@@ -265,7 +279,7 @@ public class InterfaceUsuario  extends JPanel implements ActionListener, WindowL
 		            boolean b = value == null;
 		            
 		            if (a || b){
-		            	JOptionPane.showMessageDialog(null,mensagem,"Quantidade de viáveis é obrigatória",JOptionPane.ERROR_MESSAGE);
+		            	JOptionPane.showMessageDialog(null,mensagem,"Quantidade de variáveis é obrigatória",JOptionPane.ERROR_MESSAGE);
 		            }else{
 						 //int xvar = Integer.parseInt(varTxt.getText().trim());
 						 //mqt.montarQuadro(parametros);
