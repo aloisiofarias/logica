@@ -240,25 +240,27 @@ public class InterfaceUsuario  extends JPanel implements ActionListener, WindowL
 		    fc = new JFileChooser(pathArqOut);
 		    fc.setFileSelectionMode(JFileChooser.FILES_ONLY);
 		    
-		    // Adiciona o suporte para abrir o arquivo com 2 cliques dentro da janela
 		    fc.addActionListener(e -> {
 		        if (e.getActionCommand().equals(JFileChooser.APPROVE_SELECTION)) {
 		            File arquivoSelecionado = fc.getSelectedFile();
 		            if (arquivoSelecionado != null && arquivoSelecionado.exists()) {
-		                try {
-		                    // Abre o arquivo no programa padrão do Windows (ex: Excel)
-		                    if (Desktop.isDesktopSupported()) {
-		                        Desktop.getDesktop().open(arquivoSelecionado);
+		                fc.cancelSelection();
+		                
+		                new Thread(() -> {
+		                    try {
+		                        // Usa o comando nativo do Windows para abrir o arquivo
+		                        String path = arquivoSelecionado.getAbsolutePath();
+		                        new ProcessBuilder("cmd", "/c", "start", "\"\"", "\"" + path + "\"").start();
+		                    } catch (IOException ex) {
+		                        ex.printStackTrace();
 		                    }
-		                } catch (IOException ex) {
-		                    ex.printStackTrace();
-		                }
+		                }).start();
 		            }
 		        }
 		    });
 
 		    int option = fc.showOpenDialog(null);                                                             
-		    if (option == JFileChooser.APPROVE_OPTION) {                    
+		    if (option == JFileChooser.APPROVE_OPTION && fc.getSelectedFile() != null) {                    
 		        pathArqOutTxt.setText(fc.getSelectedFile().toString() + barra);
 		        pathArqOut = pathArqOutTxt.getText();
 		    }        
